@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junior Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #666666;
+            --accent: #ff6b35;
+            --accent-light: #ffe5dc;
+            --border: #e8e8e8;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 5rem 0 3rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            animation: fadeIn 0.6s ease-out 0.6s both;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        /* About */
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Job Research */
+        .research-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .research-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .research-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .research-card p, .research-card li {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .research-card ul {
+            margin-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .research-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            padding: 0.4rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Projects */
+        .project {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-detail {
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .project-detail strong {
+            color: var(--text);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Leo Choi</h1>
+            <p class="subtitle">Junior Software Developer</p>
+            <span class="status">Available for opportunities</span>
+        </header>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+        </nav>
+
+        <!-- About -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p class="about-text">
+                I'm a passionate developer focused on building clean, efficient code. I enjoy solving problems through programming and am eager to contribute to a team where I can continue learning and growing.
+            </p>
+        </section>
+
+        <!-- Job Research -->
+        <section id="research">
+            <h2>Understanding the Role</h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <h3>What I Do</h3>
+                    <p>As a Junior Software Developer, I write and fix code to build websites, apps, and programs. I work on features, debug issues, and test to ensure everything runs smoothly.</p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Daily Work</h3>
+                    <p>My day includes team meetings, coding new features, reviewing code, fixing bugs, and testing. I collaborate with other developers and learn from existing codebases.</p>
+                </div>
+
+                <div class="research-card">
+                    <h3>School vs Reality</h3>
+                    <ul>
+                        <li><span class="highlight">Legacy Code:</span> Working with existing code instead of starting fresh</li>
+                        <li><span class="highlight">Teamwork:</span> Constant collaboration vs individual assignments</li>
+                        <li><span class="highlight">Ambiguity:</span> Unclear requirements that evolve over time</li>
+                        <li><span class="highlight">Business Context:</span> Every feature serves a business purpose</li>
+                    </ul>
+                </div>
+
+                <div class="research-card">
+                    <h3>Required Background</h3>
+                    <p><span class="highlight">Education:</span> Bachelor's in Computer Science or related field, bootcamp certificates accepted with strong portfolio</p>
+                    <p><span class="highlight">Experience:</span> 0-2 years, internships and projects count</p>
+                    <p><span class="highlight">Certifications:</span> AWS, Java, or platform-specific certs are beneficial</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>Skills & Tools</h2>
+            <div class="skills-container">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">HTML/CSS</span>
+                        <span class="skill-item">SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Frameworks</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">React</span>
+                        <span class="skill-item">Node.js</span>
+                        <span class="skill-item">Express</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Tools</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Git/GitHub</span>
+                        <span class="skill-item">VS Code</span>
+                        <span class="skill-item">MongoDB</span>
+                        <span class="skill-item">REST APIs</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Professional</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Problem Solving</span>
+                        <span class="skill-item">Communication</span>
+                        <span class="skill-item">Team Collaboration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>Projects</h2>
+            
+            <div class="project">
+                <div class="project-content">
+                    <h3>Task Manager App</h3>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                    <p class="project-detail">
+                        <strong>What:</strong> A web app for organizing daily tasks with categories and due dates.
+                    </p>
+                    <p class="project-detail">
+                        <strong>Why:</strong> Helps users stay productive by managing to-dos in one place.
+                    </p>
+                    <p class="project-detail">
+                        <strong>For:</strong> Students and professionals looking to improve organization.
+                    </p>
+                    <p class="project-detail">
+                        <strong>Next:</strong> Add team collaboration, calendar view, and mobile app.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="btn">View Code</a>
+                        <a href="#" class="btn">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-content">
+                    <h3>Weather Dashboard</h3>
+                    <div class="project-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">API</span>
+                        <span class="tag">HTML/CSS</span>
+                    </div>
+                    <p class="project-detail">
+                        <strong>What:</strong> Real-time weather and 5-day forecasts using OpenWeather API.
+                    </p>
+                    <p class="project-detail">
+                        <strong>Why:</strong> Provides quick weather data in a clean interface.
+                    </p>
+                    <p class="project-detail">
+                        <strong>For:</strong> Learning project demonstrating API integration skills.
+                    </p>
+                    <p class="project-detail">
+                        <strong>Next:</strong> Add auto-location, favorite cities, and weather alerts.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="btn">View Code</a>
+                        <a href="#" class="btn">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Leo Choi</p>
+            <div class="footer-links">
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Email</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
